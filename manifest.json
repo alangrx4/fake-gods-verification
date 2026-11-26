@@ -1,0 +1,20 @@
+
+{
+  "id": "./logo.html",
+  "name": "FAKE GODS®",
+  "short_name": "FAKE GODS",
+  "description": "Sistema oficial de autenticidad FAKE GODS®",
+  "start_url": "./logo.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "icons": [
+    {
+      "src": "./img/aaa.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

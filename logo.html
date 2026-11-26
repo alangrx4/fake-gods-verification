@@ -7,6 +7,16 @@
 
 <title>FAKE GODS® | Verificación de Autenticidad</title>
 
+<!-- CONFIGURACIÓN PWA -->
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Sistema oficial de verificación de autenticidad FAKE GODS®">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="FAKE GODS">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./img/aaa.png">
+
 <style>
 * {
     margin: 0;
@@ -318,27 +328,49 @@ body {
 
 </div>
 
+
+<!-- CONTADOR DE VERIFICACIONES -->
 <script>
+document.addEventListener("DOMContentLoaded", function () {
 
-// CONTADOR DE VERIFICACIONES
-let verificaciones = localStorage.getItem("FG-000001");
+    const contador = document.getElementById("contador");
 
-if (verificaciones === null) {
-    verificaciones = 0;
-} else {
-    verificaciones = parseInt(verificaciones, 10);
-}
+    if (contador) {
+        let verificaciones = Number(
+            localStorage.getItem("FG-000001") || 0
+        );
 
-// SUMAR UNA VERIFICACIÓN AL ENTRAR
-verificaciones++;
+        verificaciones++;
 
-// GUARDAR CONTADOR
-localStorage.setItem("FG-000001", verificaciones);
+        localStorage.setItem(
+            "FG-000001",
+            verificaciones.toString()
+        );
 
-// MOSTRAR CONTADOR
-document.getElementById("contador").textContent =
-    verificaciones.toString().padStart(4, "0");
+        contador.textContent =
+            verificaciones.toString().padStart(4, "0");
+    }
 
+});
+</script>
+
+<!-- REGISTRO PWA -->
+<script>
+window.addEventListener("load", function () {
+
+    if ("serviceWorker" in navigator) {
+
+        navigator.serviceWorker.register("./sw.js")
+            .then(function (registration) {
+                console.log("FAKE GODS PWA ACTIVADA", registration);
+            })
+            .catch(function (error) {
+                console.error("ERROR PWA:", error);
+            });
+
+    }
+
+});
 </script>
 
 </body>
