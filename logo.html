@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FAKE GODS® | Verificación de Autenticidad</title>
+
+<!-- CONFIGURACIÓN PWA -->
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Sistema oficial de verificación de autenticidad FAKE GODS®">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="FAKE GODS">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./img/aaa.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+/* LOGO GIRATORIO MEJORADO */
+.logo-container {
+    width: 500px;
+    height: 500px;
+    max-width: 100%;
+    margin: 0 auto 15px;
+    perspective: 1400px;
+}
+
+.logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 0 18px rgba(255,255,255,0.15));
+    animation: girar 6s linear infinite;
+}
+
+@keyframes girar {
+    0% {
+        transform: rotateY(0deg) scale(1.12);
+    }
+    25% {
+        transform: rotateY(90deg) scale(1.12);
+    }
+    50% {
+        transform: rotateY(180deg) scale(1.12);
+    }
+    75% {
+        transform: rotateY(270deg) scale(1.12);
+    }
+    100% {
+        transform: rotateY(360deg) scale(1.12);
+    }
+}
+
+/* ENCABEZADO */
+.brand {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+/* AUTENTICIDAD */
+.status {
+    border: 1px solid #333;
+    padding: 20px 10px;
+    margin-bottom: 25px;
+}
+
+.check {
+    color: #b8e6a0;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.status h2 {
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.status p {
+    font-size: 10px;
+    color: #999;
+    letter-spacing: 2px;
+}
+
+/* IMAGEN DE LA PRENDA */
+.product-image {
+    width: 100%;
+    max-width: 400px;
+    height: 430px;
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #080808;
+    overflow: hidden;
+    border: 1px solid #202020;
+    border-radius: 4px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #080808;
+}
+
+/* INFORMACIÓN DEL PRODUCTO */
+.product-info {
+    text-align: left;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    margin-top: 25px;
+    padding: 20px 5px;
+}
+
+.product-title {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #222;
+    font-size: 12px;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: #777;
+    letter-spacing: 1px;
+}
+
+.info-value {
+    color: white;
+    font-weight: bold;
+    text-align: right;
+}
+
+.authentic {
+    color: #b8e6a0;
+}
+
+/* CONTADOR DE VERIFICACIONES */
+.counter {
+    margin-top: 30px;
+    padding: 25px 15px;
+    border: 1px solid #333;
+    background: #0d0d0d;
+}
+
+.counter-label {
+    color: #888;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.counter-number {
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #b8e6a0;
+}
+
+.counter-description {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+/* PIE DE PÁGINA */
+.footer {
+    margin-top: 30px;
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+
+.footer strong {
+    color: white;
+}
+
+/* DISEÑO RESPONSIVE */
+@media (max-width: 540px) {
+
+    .logo-container {
+        width: 340px;
+        height: 340px;
+        max-width: 100%;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .product-image {
+        height: 360px;
+    }
+
+    .status h2 {
+        font-size: 16px;
+    }
+
+    .counter-number {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGO GIRATORIO -->
+    <div class="logo-container">
+        <img src="img/aaa.png"
+             alt="FAKE GODS Logo"
+             class="logo">
+    </div>
+
+    <h1 class="brand">FAKE GODS®</h1>
+    <p class="subtitle">AUTHENTICITY SYSTEM</p>
+
+    <!-- AUTENTICIDAD -->
+    <div class="status">
+        <div class="check">✓</div>
+        <h2>PRODUCTO AUTÉNTICO</h2>
+        <p>AUTENTICIDAD VERIFICADA</p>
+    </div>
+
+    <!-- IMAGEN DE LA PRENDA -->
+    <div class="product-image">
+        <img src="img/playera.png"
+             alt="FAKE GODS Original Tee">
+    </div>
+
+    <!-- INFORMACIÓN DEL PRODUCTO -->
+    <div class="product-info">
+
+        <h2 class="product-title">ORIGINAL TEE</h2>
+
+        <div class="info-row">
+            <span class="info-label">COLECCIÓN</span>
+            <span class="info-value">FIRST DROP</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">NÚMERO DE SERIE</span>
+            <span class="info-value">FG-000001</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">MARCA</span>
+            <span class="info-value">FAKE GODS®</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">COLOR</span>
+            <span class="info-value">AZUL</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">ESTADO</span>
+            <span class="info-value authentic">AUTÉNTICO ✓</span>
+        </div>
+
+    </div>
+
+    <!-- CONTADOR -->
+    <div class="counter">
+
+        <p class="counter-label">
+            VERIFICACIONES REALIZADAS
+        </p>
+
+        <div class="counter-number" id="contador">
+            0000
+        </div>
+
+        <p class="counter-description">
+            VECES QUE ESTA PRENDA HA SIDO VERIFICADA
+        </p>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <div class="footer">
+        <p><strong>AUTENTICIDAD VERIFICADA</strong></p>
+        <p>POR FAKE GODS®</p>
+        <p>FAKE GODS® · FIRST DROP</p>
+    </div>
+
+</div>
+
+<!-- CONTADOR DE VERIFICACIONES -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const contador = document.getElementById("contador");
+
+    if (contador) {
+        let verificaciones = Number(
+            localStorage.getItem("FG-000001") || 0
+        );
+
+        verificaciones++;
+
+        localStorage.setItem(
+            "FG-000001",
+            verificaciones.toString()
+        );
+
+        contador.textContent =
+            verificaciones.toString().padStart(4, "0");
+    }
+
+});
+</script>
+
+<!-- REGISTRO PWA -->
+<script>
+window.addEventListener("load", function () {
+
+    if ("serviceWorker" in navigator) {
+
+        navigator.serviceWorker.register("./sw.js")
+            .then(function (registration) {
+                console.log("FAKE GODS PWA ACTIVADA", registration);
+            })
+            .catch(function (error) {
+                console.error("ERROR PWA:", error);
+            });
+
+    }
+
+});
+</script>
+
+</body>
+</html>
+git status
